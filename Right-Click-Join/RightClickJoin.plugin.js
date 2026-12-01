@@ -46,7 +46,7 @@ module.exports = class RightClickJoin {
 		}
 	}
 
-	stop() { Patcher.unpatchAll(config.info.slug); config.userContextPatch(); }
+	stop() { Patcher.unpatchAll(config.info.slug); config.userContextPatch?.(); config.userContextPatch = null; }
 
 
 	patchUserContextMenu() {

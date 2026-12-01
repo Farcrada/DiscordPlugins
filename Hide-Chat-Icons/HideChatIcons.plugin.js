@@ -164,6 +164,7 @@ module.exports = class HideChatIcons {
 
 	//Creation and appending our button, i.e. rendering.
 	renderButton(startup) {
+		if (!this.buttonClasses?.inner || !this.buttonClasses?.buttons) return;
 		//This only happens when we're starting/rerendering
 		let button = document.getElementById(config.constants.buttonID);
 		if (button)
@@ -175,11 +176,11 @@ module.exports = class HideChatIcons {
 		//Create our button, and fetch it's home.
 		button = document.createElement('div');
 		let inner = document.querySelector(`.${this.buttonClasses.inner}`),
-			icons = document.querySelector(`.${this.buttonClasses.buttons}`),
+			icons = this.buttonClasses?.buttons && document.querySelector(`.${this.buttonClasses.buttons}`),
 			parent = document.getElementById(config.constants.parentID);
 
 		//If there are no icons, exit
-		if (!(inner && icons.firstChild))
+		if (!(inner && icons?.firstChild))
 			return;
 
 		//Set ID for easy targeting.
@@ -217,6 +218,7 @@ module.exports = class HideChatIcons {
 
 	//Toggle McToggleson.
 	toggleIcons(switched, hoverType) {
+		if (!this.buttonClasses?.buttons) return;
 		//Get our button and icon holder
 		let button = document.getElementById(config.constants.buttonID),
 			icons = document.querySelector(`.${this.buttonClasses.buttons}`)
@@ -286,7 +288,7 @@ module.exports = class HideChatIcons {
 
 		//Fetch and save nodes
 		let button = document.getElementById(config.constants.buttonID),
-			icons = document.querySelector(`.${this.buttonClasses.buttons}`),
+			icons = this.buttonClasses?.buttons && document.querySelector(`.${this.buttonClasses.buttons}`),
 			parent = document.getElementById(config.constants.parentID);
 
 		//Our button    
@@ -312,6 +314,7 @@ module.exports = class HideChatIcons {
 
 	//Remove the eventlisteners for hovering
 	removeHover() {
+		if (!this.buttonClasses?.buttons) return;
 		let icons = document.querySelector(`.${this.buttonClasses.buttons}`);
 
 		//Thank you Qb and DB
